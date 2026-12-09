@@ -1,0 +1,379 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HireIQ â€” Technical &amp; Design Assessment Platform</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#45dfa4",
+            "secondary-container": "#00bd85",
+            "surface-container": "#1e1f26",
+            "on-secondary-fixed": "#002114",
+            "error": "#ffb4ab",
+            "outline-variant": "#474554",
+            "inverse-surface": "#e3e1eb",
+            "surface-container-high": "#292930",
+            "surface-dim": "#121319",
+            "inverse-on-surface": "#2f3037",
+            "tertiary-fixed": "#c4e7ff",
+            "secondary": "#45dfa4",
+            "primary-fixed-dim": "#c7bfff",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#004c69",
+            "surface-container-highest": "#34343b",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "surface-container-low": "#1a1b22",
+            "inverse-primary": "#5a46d3",
+            "outline": "#928ea0",
+            "on-tertiary-container": "#002d40",
+            "primary-fixed": "#e4deff",
+            "surface": "#121319",
+            "error-container": "#93000a",
+            "primary": "#c7bfff",
+            "primary-container": "#8e7fff",
+            "secondary-fixed": "#68fcbf",
+            "on-tertiary-fixed": "#001e2c",
+            "on-primary-container": "#25008c",
+            "on-tertiary": "#00354a",
+            "surface-variant": "#34343b",
+            "tertiary": "#7bd0ff",
+            "on-surface-variant": "#c9c4d7",
+            "on-surface": "#e3e1eb",
+            "on-secondary": "#003825",
+            "on-primary-fixed-variant": "#4228bb",
+            "on-background": "#e3e1eb",
+            "on-secondary-container": "#00452e",
+            "on-primary": "#2b009e",
+            "surface-tint": "#c7bfff",
+            "on-primary-fixed": "#180065",
+            "surface-bright": "#383940",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#009bd1",
+            "surface-container-lowest": "#0d0e14",
+            "background": "#121319",
+            "on-secondary-fixed-variant": "#005137"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Outfit"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Outfit"],
+            "headline-lg-mobile": ["Outfit"],
+            "headline-md": ["Outfit"],
+            "body-sm": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "title-md": ["DM Sans"],
+            "title-lg": ["DM Sans"],
+            "label-lg": ["DM Sans"],
+            "label-md": ["DM Sans"],
+            "label-sm": ["DM Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container-low dark:bg-surface-container-low w-full sticky top-0 z-40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<!-- Left: Brand Monogram, Title & Subtitle -->
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm font-bold tracking-tight">
+          HQ
+        </div>
+<div class="flex flex-col">
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-bold tracking-tight leading-none">HireIQ</span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-0.5">Technical &amp; Design Assessment</span>
+</div>
+</div>
+<!-- Right: Live Session Status Pill -->
+<div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/30">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md text-on-surface">Auto-Saved Session Ready</span>
+</div>
+</div>
+</header>
+<!-- Main 2-Column Asymmetric Grid -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-8 py-10 lg:py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Editorial & Assessment Info (7 columns) -->
+<div class="lg:col-span-7 flex flex-col gap-7">
+<!-- Hero Editorial Block -->
+<div class="flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container/15 border border-primary/25 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
+<span>Candidate Evaluation Platform</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+            Prove your craft across <span class="bg-gradient-to-r from-primary via-tertiary to-secondary bg-clip-text text-transparent">design, code &amp; systems.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            A calm, high-signal evaluation environment built for product engineers, systems architects, and design leads. Demonstrate architectural reasoning, UI precision, and real-world problem solving without distractions.
+          </p>
+</div>
+<!-- 4-Card Metrics Strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+<div class="bg-surface-container-low border border-outline-variant/25 rounded-xl p-4 flex flex-col gap-1 transition-all duration-150 hover:bg-surface-container">
+<span class="font-headline-md text-headline-md text-on-surface">30</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Questions</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/25 rounded-xl p-4 flex flex-col gap-1 transition-all duration-150 hover:bg-surface-container">
+<span class="font-headline-md text-headline-md text-tertiary">60m</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Time Limit</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/25 rounded-xl p-4 flex flex-col gap-1 transition-all duration-150 hover:bg-surface-container">
+<span class="font-headline-md text-headline-md text-primary">105</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Total Marks</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/25 rounded-xl p-4 flex flex-col gap-1 transition-all duration-150 hover:bg-surface-container">
+<span class="font-headline-md text-headline-md text-secondary">0</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Negative Marks</span>
+</div>
+</div>
+<!-- Assessment Guidelines Card -->
+<section class="bg-surface-container-low border border-outline-variant/25 rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Assessment Guidelines</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2.5 py-1 rounded-full bg-surface-container">4 Key Rules</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/15">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5" data-icon="check_circle">check_circle</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface">No Negative Marking</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Attempt every question freely without score penalties.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/15">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5" data-icon="keyboard">keyboard</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface">Keyboard Shortcuts</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Use Aâ€“D or 1â€“4 to answer, arrows to navigate, M to flag.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/15">
+<span class="material-symbols-outlined text-tertiary text-[20px] mt-0.5" data-icon="shield">shield</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface">Session Protection</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Progress auto-saves locally; tab switches are logged.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/15">
+<span class="material-symbols-outlined text-error text-[20px] mt-0.5" data-icon="timer">timer</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface">Auto-Submit at 00:00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Responses are finalized automatically when time expires.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Completed Attempts Card -->
+<section class="bg-surface-container-low border border-outline-variant/25 rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Completed Attempts</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Benchmark Cohort</span>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Row 1 -->
+<div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-lg text-label-lg">ER</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Elena Rostova</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full-Stack &amp; Product Â· 54m 12s</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary/15 text-secondary font-label-md text-label-md whitespace-nowrap">88% Â· Strong Hire</span>
+</div>
+<!-- Row 2 -->
+<div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center font-label-lg text-label-lg">MC</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Marcus Chen</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Backend &amp; Systems Â· 31m 45s</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary/15 text-tertiary font-label-md text-label-md whitespace-nowrap">79% Â· Hire</span>
+</div>
+<!-- Row 3 -->
+<div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-lg text-label-lg">AK</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Aisha Kapoor</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">UI/UX Specialist Â· 22m 08s</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary/15 text-primary font-label-md text-label-md whitespace-nowrap">84% Â· Strong Hire</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Elevated Candidate Registration & Track Selection Card (5 columns) -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 lg:p-7 flex flex-col gap-6 sticky top-24">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Candidate Registration</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enter your details and select an assessment track to begin.</p>
+</div>
+<form class="flex flex-col gap-5" id="registration-form">
+<!-- Form Inputs -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="full-name">Full Name</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none transition-all duration-150" id="full-name" placeholder="Alex Rivera" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email-address">Email Address</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none transition-all duration-150" id="email-address" placeholder="alex.rivera@studio.io" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="company-org">Company / Organization</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none transition-all duration-150" id="company-org" placeholder="Linearity Labs" type="text"/>
+</div>
+</div>
+<!-- Interactive 2x2 Assessment Track Selector Grid -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Select Assessment Track</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="track-grid">
+<!-- Track 1: Full-Stack & Product (Active by default) -->
+<button class="track-card text-left p-3.5 rounded-xl bg-surface-container border-2 border-primary-container shadow-[0_0_20px_rgba(142,127,255,0.14)] flex flex-col gap-2 transition-all duration-150" data-questions="30" data-track="Full-Stack &amp; Product" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="layers">layers</span>
+<span class="w-2 h-2 rounded-full bg-primary-container track-dot"></span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface leading-snug">Full-Stack &amp; Product</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Comprehensive Â· 30 Qs Â· 60 min</span>
+</div>
+</button>
+<!-- Track 2: Frontend & UI/UX -->
+<button class="track-card text-left p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:bg-surface-container hover:border-outline-variant/60 flex flex-col gap-2 transition-all duration-150" data-questions="18" data-track="Frontend &amp; UI/UX" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="code">code</span>
+<span class="w-2 h-2 rounded-full bg-transparent track-dot"></span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface leading-snug">Frontend &amp; UI/UX</span>
+<span class="font-label-md text-label-md text-on-surface-variant">18 Qs Â· 35 min</span>
+</div>
+</button>
+<!-- Track 3: Backend & Systems -->
+<button class="track-card text-left p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:bg-surface-container hover:border-outline-variant/60 flex flex-col gap-2 transition-all duration-150" data-questions="18" data-track="Backend &amp; Systems" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="dns">dns</span>
+<span class="w-2 h-2 rounded-full bg-transparent track-dot"></span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface leading-snug">Backend &amp; Systems</span>
+<span class="font-label-md text-label-md text-on-surface-variant">18 Qs Â· 35 min</span>
+</div>
+</button>
+<!-- Track 4: UI/UX Specialist -->
+<button class="track-card text-left p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:bg-surface-container hover:border-outline-variant/60 flex flex-col gap-2 transition-all duration-150" data-questions="12" data-track="UI/UX Specialist" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="palette">palette</span>
+<span class="w-2 h-2 rounded-full bg-transparent track-dot"></span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-md text-title-md text-on-surface leading-snug">UI/UX Specialist</span>
+<span class="font-label-md text-label-md text-on-surface-variant">12 Qs Â· 25 min</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full py-3.5 px-5 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface" id="cta-button" type="submit">
+<span id="cta-label">Start Assessment (30 Questions) -&gt;</span>
+</button>
+<p class="hidden font-body-sm text-body-sm text-secondary text-center" id="form-feedback"></p>
+</form>
+</div>
+</div>
+</div>
+</main>
+<script>
+    const trackCards = document.querySelectorAll('.track-card');
+    const ctaLabel = document.getElementById('cta-label');
+    const form = document.getElementById('registration-form');
+    const feedback = document.getElementById('form-feedback');
+
+    trackCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        trackCards.forEach((c) => {
+          c.classList.remove('bg-surface-container', 'border-2', 'border-primary-container', 'shadow-[0_0_20px_rgba(142,127,255,0.14)]');
+          c.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant/30');
+          const dot = c.querySelector('.track-dot');
+          dot.classList.remove('bg-primary-container');
+          dot.classList.add('bg-transparent');
+        });
+
+        card.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant/30');
+        card.classList.add('bg-surface-container', 'border-2', 'border-primary-container', 'shadow-[0_0_20px_rgba(142,127,255,0.14)]');
+        const activeDot = card.querySelector('.track-dot');
+        activeDot.classList.remove('bg-transparent');
+        activeDot.classList.add('bg-primary-container');
+
+        const qCount = card.getAttribute('data-questions');
+        ctaLabel.textContent = `Start Assessment (${qCount} Questions) ->`;
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('full-name').value.trim() || 'Candidate';
+      const activeTrack = document.querySelector('.track-card.border-primary-container')?.getAttribute('data-track') || 'Full-Stack & Product';
+      feedback.textContent = `Session initialized for ${name} â€” ${activeTrack}.`;
+      feedback.classList.remove('hidden');
+    });
+  </script>
+</body></html>

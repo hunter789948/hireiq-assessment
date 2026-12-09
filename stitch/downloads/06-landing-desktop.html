@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HireIQ â€” Structured Technical &amp; Design Assessments</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d9dadc",
+            "primary-fixed-dim": "#b6c4ff",
+            "secondary-fixed": "#85f8c4",
+            "tertiary-fixed": "#e3dfff",
+            "inverse-primary": "#b6c4ff",
+            "tertiary-container": "#301fb9",
+            "secondary-fixed-dim": "#68dba9",
+            "on-surface": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#006c4a",
+            "on-primary-container": "#90a8ff",
+            "surface-container-high": "#e7e8ea",
+            "surface": "#f8f9fb",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c5c5d3",
+            "inverse-surface": "#2e3132",
+            "on-primary-fixed": "#00164e",
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary-fixed-variant": "#372abf",
+            "surface-container": "#edeef0",
+            "outline": "#757682",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#00714e",
+            "tertiary-fixed-dim": "#c3c0ff",
+            "surface-bright": "#f8f9fb",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#e1e2e4",
+            "surface-variant": "#e1e2e4",
+            "inverse-on-surface": "#f0f1f3",
+            "on-secondary-fixed-variant": "#005137",
+            "on-tertiary-fixed": "#100069",
+            "background": "#f8f9fb",
+            "tertiary": "#1b0092",
+            "on-tertiary": "#ffffff",
+            "primary": "#00236f",
+            "primary-fixed": "#dce1ff",
+            "on-tertiary-container": "#a5a2ff",
+            "on-background": "#191c1e",
+            "error-container": "#ffdad6",
+            "surface-tint": "#4059aa",
+            "primary-container": "#1e3a8a",
+            "secondary-container": "#82f5c1",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#264191",
+            "on-secondary-fixed": "#002114",
+            "on-surface-variant": "#444651"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "mono-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<nav aria-label="Primary Navigation" class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-4">
+<!-- Left: Monogram + Wordmark -->
+<a class="flex items-center gap-3 group" href="#">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container text-on-primary font-mono-md text-mono-md tracking-tight">
+          HIQ
+        </span>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">
+          HireIQ
+        </span>
+</a>
+<!-- Center: Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#how-it-works">
+          How It Works
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#features">
+          Features
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#assessment-process">
+          Assessments
+        </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#admin-portal">
+          Admin Portal
+        </a>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 active:scale-95 transition-transform" type="button">
+          Sign In
+        </button>
+<button class="px-4 py-2 rounded bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150 active:scale-95 transition-transform" type="button">
+          Start Assessment
+        </button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="w-full max-w-7xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-24">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-outline-variant bg-surface-container-lowest mb-6">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Technical &amp; Design Evaluation Platform</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:text-[44px] md:leading-[52px] text-on-surface tracking-tight mb-6">
+          Structured technical assessments built for engineering and design teams.
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl">
+          Evaluate candidates with timed multi-format examinations, server-authoritative timers, persistent progress, and granular competency scoring.
+        </p>
+<div class="flex flex-wrap items-center gap-4 mb-16">
+<button class="px-6 py-3 rounded bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150 active:scale-95 transition-transform" type="button">
+            Start Assessment
+          </button>
+<a class="px-6 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-150 active:scale-95 transition-transform" href="#how-it-works">
+            Learn More
+          </a>
+</div>
+</div>
+<!-- Minimal Product Preview Strip -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+<div class="p-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="timer">timer</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Server-timed</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Authoritative UTC clock sync</p>
+</div>
+</div>
+<span class="font-mono-md text-mono-md text-on-surface bg-surface-container-low px-2.5 py-1 rounded border border-outline-variant">
+              45:00
+            </span>
+</div>
+<div class="p-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="cloud_done">cloud_done</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Auto-saved</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero-loss state persistence</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-secondary-container bg-secondary-container/40 px-2.5 py-1 rounded">
+              Synced
+            </span>
+</div>
+<div class="p-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="verified">verified</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Verified scoring</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deterministic rubric evaluation</p>
+</div>
+</div>
+<span class="font-mono-md text-mono-md text-on-surface bg-surface-container-low px-2.5 py-1 rounded border border-outline-variant">
+              94.2%
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="w-full max-w-7xl mx-auto px-6 py-20 border-t border-outline-variant" id="how-it-works">
+<div class="mb-12">
+<p class="font-label-md text-label-md text-primary-container uppercase tracking-wider mb-2">Workflow</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">How It Works</h2>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+<!-- Step 01 -->
+<div class="p-8 flex flex-col justify-between">
+<div>
+<span class="font-mono-md text-mono-md text-primary-container block mb-4">01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Select &amp; Verify</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Choose a role-specific examination track and verify candidate identity before initializing the session.
+              </p>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/60 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="badge">badge</span>
+<span class="font-label-md text-label-md">Role-matched tracks</span>
+</div>
+</div>
+<!-- Step 02 -->
+<div class="p-8 flex flex-col justify-between">
+<div>
+<span class="font-mono-md text-mono-md text-primary-container block mb-4">02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Complete Timed Exam</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Candidates answer single-choice, multiple-choice, and structured scenario prompts under a server-enforced clock.
+              </p>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/60 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">Authoritative timing</span>
+</div>
+</div>
+<!-- Step 03 -->
+<div class="p-8 flex flex-col justify-between">
+<div>
+<span class="font-mono-md text-mono-md text-primary-container block mb-4">03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Instant Diagnostic Review</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Review competency breakdowns, question-level accuracy, and time-spent telemetry immediately upon submission.
+              </p>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/60 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Granular scorecards</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Platform Features 2x2 Grid -->
+<section class="w-full max-w-7xl mx-auto px-6 py-20 border-t border-outline-variant" id="features">
+<div class="mb-12">
+<p class="font-label-md text-label-md text-primary-container uppercase tracking-wider mb-2">Capabilities</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Platform Features</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Feature 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 shadow-sm">
+<div class="w-10 h-10 rounded border border-outline-variant bg-surface-container-low flex items-center justify-center mb-5 text-on-surface">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Server-Authoritative Timing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Eliminate client-side clock manipulation. Every examination timer is anchored to server timestamps with automatic submission on expiration.
+          </p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 shadow-sm">
+<div class="w-10 h-10 rounded border border-outline-variant bg-surface-container-low flex items-center justify-center mb-5 text-on-surface">
+<span class="material-symbols-outlined" data-icon="checklist">checklist</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Single &amp; Multiple-Choice Formats</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Support nuanced technical evaluation with weighted single-select, multi-select, and architectural trade-off question formats.
+          </p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 shadow-sm">
+<div class="w-10 h-10 rounded border border-outline-variant bg-surface-container-low flex items-center justify-center mb-5 text-on-surface">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Persistent Session Recovery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Network drops or browser refreshes never lose candidate work. Responses are persisted continuously and restored seamlessly.
+          </p>
+</div>
+<!-- Feature 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 shadow-sm" id="admin-portal">
+<div class="w-10 h-10 rounded border border-outline-variant bg-surface-container-low flex items-center justify-center mb-5 text-on-surface">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Role-Protected Admin Console</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Manage question banks, configure passing thresholds, and audit candidate submissions from a dedicated, permissioned workspace.
+          </p>
+</div>
+</div>
+</section>
+<!-- Assessment Process Checklist / Table -->
+<section class="w-full max-w-7xl mx-auto px-6 py-20 border-t border-outline-variant" id="assessment-process">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-5">
+<p class="font-label-md text-label-md text-primary-container uppercase tracking-wider mb-2">Standards</p>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Assessment Process</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Every HireIQ examination follows a deterministic lifecycle designed for fairness, auditability, and zero-friction candidate experience.
+          </p>
+<button class="px-5 py-2.5 rounded bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150 active:scale-95 transition-transform" type="button">
+            Start Assessment
+          </button>
+</div>
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="divide-y divide-outline-variant">
+<div class="p-5 flex items-start gap-4">
+<span class="font-mono-md text-mono-md text-primary-container bg-primary-fixed/50 px-2 py-0.5 rounded mt-0.5">01</span>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">Environment &amp; Identity Check</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pre-exam</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Candidate confirms role track, reviews time allocation, and acknowledges examination guidelines.
+                </p>
+</div>
+</div>
+<div class="p-5 flex items-start gap-4">
+<span class="font-mono-md text-mono-md text-primary-container bg-primary-fixed/50 px-2 py-0.5 rounded mt-0.5">02</span>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">Active Examination Window</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Timed</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Distraction-free interface with keyboard navigation, question flagging, and real-time server sync.
+                </p>
+</div>
+</div>
+<div class="p-5 flex items-start gap-4">
+<span class="font-mono-md text-mono-md text-primary-container bg-primary-fixed/50 px-2 py-0.5 rounded mt-0.5">03</span>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">Automated Rubric Scoring</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Post-submit</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Responses are graded against weighted competency rubrics with zero manual delay.
+                </p>
+</div>
+</div>
+<div class="p-5 flex items-start gap-4">
+<span class="font-mono-md text-mono-md text-primary-container bg-primary-fixed/50 px-2 py-0.5 rounded mt-0.5">04</span>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">Hiring Team Diagnostic</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Structured scorecards highlight domain strengths, gaps, and pacing metrics for interviewers.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-8 gap-4">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary-container text-on-primary font-mono-md text-[11px]">
+          HIQ
+        </span>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">HireIQ</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant ml-2">Â© 2025 HireIQ Inc. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#how-it-works">How It Works</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#features">Features</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#assessment-process">Assessments</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#admin-portal">Admin Portal</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#privacy">Privacy</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#terms">Terms</a>
+</div>
+</div>
+</footer>
+</body></html>

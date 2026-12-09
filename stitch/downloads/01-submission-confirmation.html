@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HireIQ â€” Live Assessment</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#444651",
+            "surface-container-highest": "#e1e2e4",
+            "tertiary-fixed": "#e3dfff",
+            "tertiary-container": "#301fb9",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#005137",
+            "surface-container-high": "#e7e8ea",
+            "inverse-surface": "#2e3132",
+            "outline-variant": "#c5c5d3",
+            "surface-container-low": "#f2f4f6",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#264191",
+            "on-secondary-container": "#00714e",
+            "on-surface": "#191c1e",
+            "secondary-container": "#82f5c1",
+            "on-tertiary-fixed": "#100069",
+            "on-primary-container": "#90a8ff",
+            "primary-container": "#1e3a8a",
+            "secondary": "#006c4a",
+            "tertiary-fixed-dim": "#c3c0ff",
+            "primary": "#00236f",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#00164e",
+            "outline": "#757682",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d9dadc",
+            "surface-variant": "#e1e2e4",
+            "surface-tint": "#4059aa",
+            "on-tertiary-container": "#a5a2ff",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#68dba9",
+            "secondary-fixed": "#85f8c4",
+            "on-background": "#191c1e",
+            "inverse-on-surface": "#f0f1f3",
+            "primary-fixed-dim": "#b6c4ff",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#f8f9fb",
+            "on-secondary-fixed": "#002114",
+            "on-tertiary-fixed-variant": "#372abf",
+            "primary-fixed": "#dce1ff",
+            "background": "#f8f9fb",
+            "inverse-primary": "#b6c4ff",
+            "on-error": "#ffffff",
+            "surface-bright": "#f8f9fb",
+            "tertiary": "#1b0092",
+            "surface-container": "#edeef0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "mono-md": ["JetBrains Mono"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- 1. Clean Top Exam Header -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+<div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+<!-- Left: Compact HIQ logo mark + Assessment Title -->
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md font-semibold tracking-tight shrink-0">
+          HIQ
+        </div>
+<div class="h-4 w-px bg-outline-variant hidden sm:block"></div>
+<h1 class="font-label-lg text-label-lg font-semibold text-on-surface truncate">
+          Full-Stack &amp; Product Engineering
+        </h1>
+</div>
+<!-- Center/Right: Progress, Tab Integrity, Timer, Submit -->
+<div class="flex items-center gap-4 sm:gap-6 shrink-0">
+<!-- Progress indicator -->
+<div class="hidden md:flex flex-col gap-1.5 w-36">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span id="header-progress-text">12 / 30 answered</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-200" id="header-progress-bar" style="width: 40%;"></div>
+</div>
+</div>
+<!-- Tab Integrity status badge -->
+<div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Clean</span>
+</div>
+<!-- Countdown Timer -->
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-outline-variant text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">timer</span>
+<span class="font-mono-md text-mono-md tabular-nums font-semibold" id="exam-timer">46:18</span>
+</div>
+<!-- Submit Assessment -->
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-medium hover:bg-primary transition-colors duration-150 active:scale-95" onclick="openSubmitModal()" type="button">
+          Submit Assessment
+        </button>
+</div>
+</div>
+</header>
+<!-- 2. Main 2-Column Exam Workspace -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-6 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Primary Question Area (8 columns) -->
+<section class="lg:col-span-8 flex flex-col gap-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8 shadow-sm">
+<!-- Meta Row -->
+<div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-surface-container-low">
+<div class="flex flex-wrap items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="font-semibold text-on-surface">Question 13 of 30</span>
+<span>Â·</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface font-label-sm text-label-sm">
+                Multiple Choice (Select all that apply)
+              </span>
+<span>Â·</span>
+<span>Frontend &amp; React</span>
+<span>Â·</span>
+<span class="font-mono-md text-mono-md text-on-surface">+4 Marks</span>
+</div>
+<!-- Mark for Review Toggle -->
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-150" id="mark-review-btn" onclick="toggleMarkForReview()" type="button">
+<span class="material-symbols-outlined" id="mark-review-icon" style="font-size: 16px;">bookmark</span>
+<span id="mark-review-text">Mark for Review</span>
+</button>
+</div>
+<!-- Question Text -->
+<div class="pt-6 pb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-relaxed">
+              Which of the following statements accurately describe the state updates and console output when the button in the React 18 component below is clicked once?
+            </h2>
+</div>
+<!-- Code Block -->
+<div class="mb-6 bg-surface border border-outline-variant rounded-lg p-4 overflow-x-auto">
+<pre class="font-mono-md text-mono-md text-on-surface leading-relaxed"><code>import { useState } from 'react';
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+    setCount(prev =&gt; prev + 1);
+    console.log('Current count:', count);
+  }
+
+  return &lt;button onClick={handleClick}&gt;Count: {count}&lt;/button&gt;;
+}</code></pre>
+</div>
+<!-- Answer Options (A, B, C, D) -->
+<div class="flex flex-col gap-3" id="options-container">
+<!-- Option A (Unchecked) -->
+<button class="option-card w-full text-left flex items-start gap-3.5 p-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:border-outline transition-colors duration-150" data-option="A" onclick="toggleOption('A')" type="button">
+<div class="option-checkbox w-5 h-5 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150">
+<span class="material-symbols-outlined text-on-primary hidden" style="font-size: 14px;">check</span>
+</div>
+<div class="flex-1 flex items-baseline gap-2.5">
+<span class="font-mono-md text-mono-md font-semibold text-on-surface-variant shrink-0">A.</span>
+<span class="font-body-md text-body-md text-on-surface">
+                  The component re-renders twice, once for each <code class="font-mono-md text-mono-md bg-surface-container-low px-1 py-0.5 rounded">setCount</code> call, and logs <code class="font-mono-md text-mono-md bg-surface-container-low px-1 py-0.5 rounded">Current count: 2</code>.
+                </span>
+</div>
+</button>
+<!-- Option B (Checked) -->
+<button class="option-card w-full text-left flex items-start gap-3.5 p-4 rounded-lg border border-primary-container bg-primary-fixed/30 transition-colors duration-150" data-option="B" onclick="toggleOption('B')" type="button">
+<div class="option-checkbox w-5 h-5 rounded border border-primary-container bg-primary-container flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 14px;">check</span>
+</div>
+<div class="flex-1 flex items-baseline gap-2.5">
+<span class="font-mono-md text-mono-md font-semibold text-primary-container shrink-0">B.</span>
+<span class="font-body-md text-body-md text-on-surface">
+                  React 18 batches both state updates into a single re-render, resulting in <code class="font-mono-md text-mono-md bg-surface-container-lowest px-1 py-0.5 rounded border border-outline-variant/60">count</code> becoming <code class="font-mono-md text-mono-md bg-surface-container-lowest px-1 py-0.5 rounded border border-outline-variant/60">2</code>.
+                </span>
+</div>
+</button>
+<!-- Option C (Unchecked) -->
+<button class="option-card w-full text-left flex items-start gap-3.5 p-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:border-outline transition-colors duration-150" data-option="C" onclick="toggleOption('C')" type="button">
+<div class="option-checkbox w-5 h-5 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150">
+<span class="material-symbols-outlined text-on-primary hidden" style="font-size: 14px;">check</span>
+</div>
+<div class="flex-1 flex items-baseline gap-2.5">
+<span class="font-mono-md text-mono-md font-semibold text-on-surface-variant shrink-0">C.</span>
+<span class="font-body-md text-body-md text-on-surface">
+                  The updater function <code class="font-mono-md text-mono-md bg-surface-container-low px-1 py-0.5 rounded">prev =&gt; prev + 1</code> overwrites the first update, leaving <code class="font-mono-md text-mono-md bg-surface-container-low px-1 py-0.5 rounded">count</code> at <code class="font-mono-md text-mono-md bg-surface-container-low px-1 py-0.5 rounded">1</code>.
+                </span>
+</div>
+</button>
+<!-- Option D (Checked) -->
+<button class="option-card w-full text-left flex items-start gap-3.5 p-4 rounded-lg border border-primary-container bg-primary-fixed/30 transition-colors duration-150" data-option="D" onclick="toggleOption('D')" type="button">
+<div class="option-checkbox w-5 h-5 rounded border border-primary-container bg-primary-container flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 14px;">check</span>
+</div>
+<div class="flex-1 flex items-baseline gap-2.5">
+<span class="font-mono-md text-mono-md font-semibold text-primary-container shrink-0">D.</span>
+<span class="font-body-md text-body-md text-on-surface">
+                  The console immediately logs <code class="font-mono-md text-mono-md bg-surface-container-lowest px-1 py-0.5 rounded border border-outline-variant/60">Current count: 0</code> because <code class="font-mono-md text-mono-md bg-surface-container-lowest px-1 py-0.5 rounded border border-outline-variant/60">count</code> is captured in the current render closure.
+                </span>
+</div>
+</button>
+</div>
+<!-- Card Footer -->
+<div class="mt-8 pt-6 border-t border-surface-container-low flex flex-wrap items-center justify-between gap-4">
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md font-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>
+<span>Previous</span>
+</button>
+<div class="flex items-center gap-4">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" onclick="clearSelection()" type="button">
+                Clear Selection
+              </button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-medium hover:bg-primary transition-colors duration-150 active:scale-95" type="button">
+<span>Next Question</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Subtle Keyboard Shortcuts Line -->
+<p class="font-label-sm text-label-sm text-on-surface-variant px-1">
+          Shortcuts: A-D / 1-4 toggle option Â· Left/Right navigate Â· M mark for review Â· Auto-saved
+        </p>
+</section>
+<!-- Right Compact Question Navigator Sidebar (4 columns) -->
+<aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<!-- Header -->
+<div class="flex items-center justify-between pb-4 border-b border-surface-container-low">
+<h3 class="font-label-lg text-label-lg font-semibold text-on-surface">Question Navigator</h3>
+<span class="font-label-md text-label-md text-on-surface-variant" id="sidebar-progress-text">12/30 answered</span>
+</div>
+<!-- Compact 4-item Legend -->
+<div class="grid grid-cols-2 gap-y-2.5 gap-x-3 py-4 border-b border-surface-container-low font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded border-2 border-primary-container bg-surface-container-lowest shrink-0"></span>
+<span>Current</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded bg-primary-fixed border border-primary-container/40 shrink-0"></span>
+<span>Answered</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+</span>
+<span>Marked</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded border border-outline-variant bg-surface-container-lowest shrink-0"></span>
+<span>Unanswered</span>
+</div>
+</div>
+<!-- 6-Column Numbered Grid (1-30) -->
+<div class="grid grid-cols-6 gap-2 py-5 border-b border-surface-container-low" id="navigator-grid">
+<!-- Tiles generated cleanly via JS for 1-30 -->
+</div>
+<!-- Compact Summary Counts -->
+<div class="grid grid-cols-3 gap-2 py-4 text-center">
+<div class="p-2 rounded-lg bg-surface border border-outline-variant/60">
+<div class="font-mono-md text-mono-md font-semibold text-on-surface" id="count-answered">12</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Answered</div>
+</div>
+<div class="p-2 rounded-lg bg-surface border border-outline-variant/60">
+<div class="font-mono-md text-mono-md font-semibold text-on-surface" id="count-unanswered">18</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Unanswered</div>
+</div>
+<div class="p-2 rounded-lg bg-surface border border-outline-variant/60">
+<div class="font-mono-md text-mono-md font-semibold text-on-surface" id="count-marked">3</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Marked</div>
+</div>
+</div>
+<!-- Full-width Submit Assessment Button -->
+<button class="w-full mt-2 py-2.5 px-4 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-medium hover:bg-primary transition-colors duration-150 active:scale-95" onclick="openSubmitModal()" type="button">
+          Submit Assessment
+        </button>
+</aside>
+</div>
+</main>
+<!-- Minimal Confirmation Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 p-4" id="submit-modal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-6 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Submit Assessment?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+        You have answered <span class="font-semibold text-on-surface" id="modal-answered-count">12</span> of 30 questions. Once submitted, you cannot return to edit your responses.
+      </p>
+<div class="flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md font-medium hover:bg-surface-container-low" onclick="closeSubmitModal()" type="button">
+          Cancel
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-medium hover:bg-primary" onclick="closeSubmitModal()" type="button">
+          Confirm Submission
+        </button>
+</div>
+</div>
+</div>
+<script>
+    const selectedOptions = new Set(['B', 'D']);
+    let isMarkedForReview = false;
+    const answeredQuestions = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    const markedQuestions = new Set([4, 9, 19]);
+    const currentQuestion = 13;
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = '';
+
+      for (let i = 1; i <= 30; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = i;
+        btn.className = 'relative h-9 rounded-lg font-mono-md text-mono-md flex items-center justify-center transition-colors duration-150 ';
+
+        const isCurrent = i === currentQuestion;
+        const isAnswered = answeredQuestions.has(i) || (isCurrent && selectedOptions.size > 0);
+        const isMarked = markedQuestions.has(i) || (isCurrent && isMarkedForReview);
+
+        if (isCurrent) {
+          btn.className += 'border-2 border-primary-container bg-surface-container-lowest text-primary-container font-semibold';
+        } else if (isAnswered) {
+          btn.className += 'bg-primary-fixed/50 border border-primary-container/30 text-primary-container font-medium hover:bg-primary-fixed';
+        } else {
+          btn.className += 'bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-outline hover:text-on-surface';
+        }
+
+        if (isMarked) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-error';
+          btn.appendChild(dot);
+        }
+
+        grid.appendChild(btn);
+      }
+
+      const totalAnswered = answeredQuestions.size + (selectedOptions.size > 0 && !answeredQuestions.has(currentQuestion) ? 1 : 0);
+      const totalMarked = markedQuestions.size + (isMarkedForReview && !markedQuestions.has(currentQuestion) ? 1 : 0);
+      const totalUnanswered = 30 - totalAnswered;
+
+      document.getElementById('count-answered').textContent = totalAnswered;
+      document.getElementById('count-unanswered').textContent = totalUnanswered;
+      document.getElementById('count-marked').textContent = totalMarked;
+      document.getElementById('header-progress-text').textContent = `${totalAnswered} / 30 answered`;
+      document.getElementById('sidebar-progress-text').textContent = `${totalAnswered}/30 answered`;
+      document.getElementById('header-progress-bar').style.width = `${(totalAnswered / 30) * 100}%`;
+      document.getElementById('modal-answered-count').textContent = totalAnswered;
+    }
+
+    function toggleOption(opt) {
+      if (selectedOptions.has(opt)) {
+        selectedOptions.delete(opt);
+      } else {
+        selectedOptions.add(opt);
+      }
+      updateOptionUI();
+      renderNavigator();
+    }
+
+    function clearSelection() {
+      selectedOptions.clear();
+      updateOptionUI();
+      renderNavigator();
+    }
+
+    function updateOptionUI() {
+      document.querySelectorAll('.option-card').forEach(card => {
+        const opt = card.getAttribute('data-option');
+        const checkbox = card.querySelector('.option-checkbox');
+        const checkIcon = checkbox.querySelector('.material-symbols-outlined');
+        const letter = card.querySelector('.font-mono-md');
+
+        if (selectedOptions.has(opt)) {
+          card.className = 'option-card w-full text-left flex items-start gap-3.5 p-4 rounded-lg border border-primary-container bg-primary-fixed/30 transition-colors duration-150';
+          checkbox.className = 'option-checkbox w-5 h-5 rounded border border-primary-container bg-primary-container flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150';
+          checkIcon.classList.remove('hidden');
+          letter.classList.remove('text-on-surface-variant');
+          letter.classList.add('text-primary-container');
+        } else {
+          card.className = 'option-card w-full text-left flex items-start gap-3.5 p-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:border-outline transition-colors duration-150';
+          checkbox.className = 'option-checkbox w-5 h-5 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-150';
+          checkIcon.classList.add('hidden');
+          letter.classList.remove('text-primary-container');
+          letter.classList.add('text-on-surface-variant');
+        }
+      });
+    }
+
+    function toggleMarkForReview() {
+      isMarkedForReview = !isMarkedForReview;
+      const btn = document.getElementById('mark-review-btn');
+      const text = document.getElementById('mark-review-text');
+      const icon = document.getElementById('mark-review-icon');
+
+      if (isMarkedForReview) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-error bg-error-container/30 text-error font-label-md text-label-md transition-colors duration-150';
+        text.textContent = 'Marked for Review';
+        icon.style.fontVariationSettings = "'FILL' 1";
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-150';
+        text.textContent = 'Mark for Review';
+        icon.style.fontVariationSettings = "'FILL' 0";
+      }
+      renderNavigator();
+    }
+
+    function openSubmitModal() {
+      const modal = document.getElementById('submit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSubmitModal() {
+      const modal = document.getElementById('submit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        toggleOption(key);
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+        toggleOption(map[key]);
+      } else if (key === 'M') {
+        toggleMarkForReview();
+      }
+    });
+
+    // Subtle live countdown
+    let secondsRemaining = 46 * 60 + 18;
+    setInterval(() => {
+      if (secondsRemaining > 0) {
+        secondsRemaining--;
+        const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+        const secs = String(secondsRemaining % 60).padStart(2, '0');
+        document.getElementById('exam-timer').textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+
+    renderNavigator();
+  </script>
+</body></html>

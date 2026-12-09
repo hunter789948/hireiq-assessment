@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HireIQ Assessment â€” Live Mobile View</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#dce1ff",
+            "surface-container": "#edeef0",
+            "secondary-fixed": "#85f8c4",
+            "primary-container": "#1e3a8a",
+            "surface-container-high": "#e7e8ea",
+            "on-primary-fixed-variant": "#264191",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#90a8ff",
+            "tertiary": "#1b0092",
+            "on-secondary-fixed": "#002114",
+            "secondary": "#006c4a",
+            "outline": "#757682",
+            "error": "#ba1a1a",
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary-fixed": "#100069",
+            "surface-variant": "#e1e2e4",
+            "on-tertiary-fixed-variant": "#372abf",
+            "primary": "#00236f",
+            "surface": "#f8f9fb",
+            "tertiary-container": "#301fb9",
+            "tertiary-fixed": "#e3dfff",
+            "on-secondary-fixed-variant": "#005137",
+            "surface-tint": "#4059aa",
+            "surface-bright": "#f8f9fb",
+            "on-primary-fixed": "#00164e",
+            "secondary-fixed-dim": "#68dba9",
+            "tertiary-fixed-dim": "#c3c0ff",
+            "secondary-container": "#82f5c1",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "background": "#f8f9fb",
+            "inverse-surface": "#2e3132",
+            "outline-variant": "#c5c5d3",
+            "on-tertiary-container": "#a5a2ff",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#f0f1f3",
+            "surface-container-highest": "#e1e2e4",
+            "on-secondary-container": "#00714e",
+            "inverse-primary": "#b6c4ff",
+            "on-background": "#191c1e",
+            "on-surface-variant": "#444651",
+            "on-surface": "#191c1e",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#d9dadc",
+            "primary-fixed-dim": "#b6c4ff",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "mono-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "mono-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col overflow-x-hidden">
+<!-- Compact Sticky Top Bar -->
+<header class="docked full-width top-0 sticky z-40 bg-surface-container-lowest shadow-sm flex justify-between items-center w-full px-space-md h-14 gap-space-sm">
+<!-- Left: HIQ Badge + Truncated Assessment Title -->
+<div class="flex items-center gap-space-sm min-w-0 flex-1">
+<div class="flex items-center justify-center bg-primary-container text-on-primary rounded px-space-sm py-space-xs shrink-0 font-label-md text-label-md font-bold tracking-tight">
+        HIQ
+      </div>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">
+        Full-Stack &amp; Product...
+      </span>
+</div>
+<!-- Right: Timer Pill + Navigator Trigger + Compact Submit -->
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="flex items-center gap-1 bg-surface-container-low border border-outline-variant rounded-lg px-space-sm py-1 text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 15px;">timer</span>
+<span class="font-mono-md text-mono-md tabular-nums" id="countdown-timer">46:18</span>
+</div>
+<button aria-label="Open Question Navigator" class="flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-lg px-space-sm py-1 text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-150 font-label-md text-label-md" id="open-drawer-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">grid_view</span>
+<span>12/30</span>
+</button>
+<button class="bg-primary-container text-on-primary rounded-lg px-space-sm py-1 font-label-md text-label-md hover:bg-primary active:scale-95 transition-all duration-150" type="button">
+        Submit
+      </button>
+</div>
+</header>
+<!-- Slide-Over Navigation Drawer (Hidden by default) -->
+<div class="fixed inset-0 bg-on-surface/30 z-50 hidden transition-opacity duration-200" id="drawer-backdrop"></div>
+<aside aria-label="Question Navigator" class="fixed top-0 left-0 h-full w-72 z-50 bg-surface-container-lowest shadow-md flex flex-col p-space-md gap-space-xs -translate-x-full transition-transform duration-200 ease-out" id="navigation-drawer">
+<div class="flex items-center justify-between pb-space-sm mb-space-xs border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Question Navigator</h2>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low" id="close-drawer-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-space-xs">
+<button class="flex items-center gap-space-sm bg-primary-fixed text-on-primary-fixed rounded-lg px-space-md py-space-sm font-label-lg text-label-lg text-left" type="button">
+<span class="material-symbols-outlined">quiz</span>
+<span>Section 1</span>
+</button>
+<button class="flex items-center gap-space-sm text-on-surface-variant rounded-lg px-space-md py-space-sm hover:bg-surface-container-low font-label-lg text-label-lg text-left" type="button">
+<span class="material-symbols-outlined">code</span>
+<span>Section 2</span>
+</button>
+<button class="flex items-center gap-space-sm text-on-surface-variant rounded-lg px-space-md py-space-sm hover:bg-surface-container-low font-label-lg text-label-lg text-left" type="button">
+<span class="material-symbols-outlined">design_services</span>
+<span>Section 3</span>
+</button>
+<button class="flex items-center gap-space-sm text-on-surface-variant rounded-lg px-space-md py-space-sm hover:bg-surface-container-low font-label-lg text-label-lg text-left" type="button">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Review</span>
+</button>
+</nav>
+<div class="mt-space-md pt-space-md border-t border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant mb-space-sm">Questions (Section 1)</p>
+<div class="grid grid-cols-5 gap-space-xs">
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">1</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">2</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">3</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">4</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">5</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">6</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">7</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">8</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">9</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">10</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">11</button>
+<button class="h-9 rounded-lg bg-secondary-container text-on-secondary-container font-mono-md text-mono-md" type="button">12</button>
+<button class="h-9 rounded-lg bg-primary-container text-on-primary font-mono-md text-mono-md" type="button">13</button>
+<button class="h-9 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-mono-md text-mono-md" type="button">14</button>
+<button class="h-9 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-mono-md text-mono-md" type="button">15</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area (20px mobile padding, #f8f9fb background, bottom clearance for sticky footer) -->
+<main class="flex-1 w-full max-w-2xl mx-auto p-5 pb-24">
+<!-- Full-Width Single-Column Question Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm pb-space-md mb-space-md border-b border-surface-container-low">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">
+            Question 13 of 30
+          </span>
+<div class="inline-flex items-center self-start bg-surface-container-low border border-outline-variant rounded-lg px-space-sm py-0.5 font-label-md text-label-md text-on-surface-variant">
+            Multiple Choice Â· +4 Marks
+          </div>
+</div>
+<button aria-pressed="false" class="flex items-center gap-1 px-space-sm py-1.5 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-150 font-label-md text-label-md shrink-0" id="mark-review-btn" type="button">
+<span class="material-symbols-outlined" id="mark-review-icon" style="font-size: 18px;">bookmark_border</span>
+<span id="mark-review-text">Mark for Review</span>
+</button>
+</div>
+<!-- Question Text -->
+<p class="font-body-lg text-body-lg text-on-surface mb-space-md">
+        Which of the following statements accurately describe the state updates and console output when the button in the React 18 component below is clicked once?
+      </p>
+<!-- Compact, Readable Code Block -->
+<div class="bg-surface border border-outline-variant rounded-lg p-space-md mb-space-lg overflow-x-auto">
+<pre class="font-mono-md text-mono-md text-on-surface leading-relaxed"><code>import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(c =&gt; c + 1);
+    console.log('Clicked:', count);
+  }
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      Count: {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+</div>
+<!-- Touch-Friendly 48px+ Answer Options (A, B, C, D) -->
+<div aria-label="Answer options" class="flex flex-col gap-space-sm" role="group">
+<!-- Option A: Unselected -->
+<button class="option-btn w-full min-h-[52px] flex items-center gap-space-md p-space-md rounded-lg border border-outline-variant bg-surface-container-lowest text-left hover:bg-surface-container-low active:scale-[0.99] transition-all duration-150" data-selected="false" type="button">
+<span class="option-checkbox w-5 h-5 rounded border border-outline flex items-center justify-center shrink-0 bg-surface-container-lowest">
+<span class="material-symbols-outlined hidden text-on-primary" style="font-size: 16px;">check</span>
+</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant shrink-0">A.</span>
+<span class="font-body-md text-body-md text-on-surface">
+            The rendered count updates to <code class="font-mono-md text-mono-md bg-surface-container-low px-1 rounded">3</code> after a single re-render.
+          </span>
+</button>
+<!-- Option B: Selected -->
+<button class="option-btn w-full min-h-[52px] flex items-center gap-space-md p-space-md rounded-lg border-2 border-primary-container bg-primary-fixed/40 text-left active:scale-[0.99] transition-all duration-150" data-selected="true" type="button">
+<span class="option-checkbox w-5 h-5 rounded border border-primary-container flex items-center justify-center shrink-0 bg-primary-container">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 16px;">check</span>
+</span>
+<span class="font-label-lg text-label-lg text-primary font-semibold shrink-0">B.</span>
+<span class="font-body-md text-body-md text-on-surface">
+            The rendered count updates to <code class="font-mono-md text-mono-md bg-surface-container-lowest px-1 rounded">2</code> due to React 18 automatic batching.
+          </span>
+</button>
+<!-- Option C: Unselected -->
+<button class="option-btn w-full min-h-[52px] flex items-center gap-space-md p-space-md rounded-lg border border-outline-variant bg-surface-container-lowest text-left hover:bg-surface-container-low active:scale-[0.99] transition-all duration-150" data-selected="false" type="button">
+<span class="option-checkbox w-5 h-5 rounded border border-outline flex items-center justify-center shrink-0 bg-surface-container-lowest">
+<span class="material-symbols-outlined hidden text-on-primary" style="font-size: 16px;">check</span>
+</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant shrink-0">C.</span>
+<span class="font-body-md text-body-md text-on-surface">
+            The console logs <code class="font-mono-md text-mono-md bg-surface-container-low px-1 rounded">Clicked: 2</code> immediately after the third <code class="font-mono-md text-mono-md bg-surface-container-low px-1 rounded">setCount</code> call.
+          </span>
+</button>
+<!-- Option D: Selected -->
+<button class="option-btn w-full min-h-[52px] flex items-center gap-space-md p-space-md rounded-lg border-2 border-primary-container bg-primary-fixed/40 text-left active:scale-[0.99] transition-all duration-150" data-selected="true" type="button">
+<span class="option-checkbox w-5 h-5 rounded border border-primary-container flex items-center justify-center shrink-0 bg-primary-container">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 16px;">check</span>
+</span>
+<span class="font-label-lg text-label-lg text-primary font-semibold shrink-0">D.</span>
+<span class="font-body-md text-body-md text-on-surface">
+            The console logs <code class="font-mono-md text-mono-md bg-surface-container-lowest px-1 rounded">Clicked: 0</code> because <code class="font-mono-md text-mono-md bg-surface-container-lowest px-1 rounded">count</code> is captured from the current render closure.
+          </span>
+</button>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Bar -->
+<footer class="fixed bottom-0 left-0 w-full z-40 bg-surface-container-lowest shadow-sm flex justify-between items-center px-space-md py-space-sm gap-space-md">
+<button class="flex-1 flex items-center justify-center gap-space-xs text-on-surface-variant border border-outline-variant rounded-lg px-space-md py-space-sm font-label-lg text-label-lg hover:bg-surface-container-low active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+<span>Previous</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-space-xs bg-primary-container text-on-primary rounded-lg px-space-md py-space-sm font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+</button>
+</footer>
+<script>
+    // Question Navigator Drawer Toggle
+    const openDrawerBtn = document.getElementById('open-drawer-btn');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+    const drawer = document.getElementById('navigation-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Multi-select Option Toggle
+    document.querySelectorAll('.option-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isSelected = btn.getAttribute('data-selected') === 'true';
+        const checkbox = btn.querySelector('.option-checkbox');
+        const checkIcon = checkbox.querySelector('.material-symbols-outlined');
+
+        if (isSelected) {
+          btn.setAttribute('data-selected', 'false');
+          btn.classList.remove('border-2', 'border-primary-container', 'bg-primary-fixed/40');
+          btn.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+          checkbox.classList.remove('border-primary-container', 'bg-primary-container');
+          checkbox.classList.add('border-outline', 'bg-surface-container-lowest');
+          checkIcon.classList.add('hidden');
+        } else {
+          btn.setAttribute('data-selected', 'true');
+          btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+          btn.classList.add('border-2', 'border-primary-container', 'bg-primary-fixed/40');
+          checkbox.classList.remove('border-outline', 'bg-surface-container-lowest');
+          checkbox.classList.add('border-primary-container', 'bg-primary-container');
+          checkIcon.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Mark for Review Toggle
+    const markBtn = document.getElementById('mark-review-btn');
+    const markIcon = document.getElementById('mark-review-icon');
+    const markText = document.getElementById('mark-review-text');
+
+    markBtn.addEventListener('click', () => {
+      const pressed = markBtn.getAttribute('aria-pressed') === 'true';
+      markBtn.setAttribute('aria-pressed', String(!pressed));
+      if (!pressed) {
+        markBtn.classList.remove('border-outline-variant', 'text-on-surface-variant');
+        markBtn.classList.add('border-primary-container', 'bg-primary-fixed/40', 'text-primary');
+        markIcon.textContent = 'bookmark';
+        markIcon.style.fontVariationSettings = "'FILL' 1";
+        markText.textContent = 'Marked';
+      } else {
+        markBtn.classList.remove('border-primary-container', 'bg-primary-fixed/40', 'text-primary');
+        markBtn.classList.add('border-outline-variant', 'text-on-surface-variant');
+        markIcon.textContent = 'bookmark_border';
+        markIcon.style.fontVariationSettings = "'FILL' 0";
+        markText.textContent = 'Mark for Review';
+      }
+    });
+
+    // Live Countdown Timer
+    let totalSeconds = 46 * 60 + 18;
+    const timerEl = document.getElementById('countdown-timer');
+    setInterval(() => {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+  </script>
+</body></html>
