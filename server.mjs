@@ -10,10 +10,14 @@ const production = process.env.NODE_ENV === "production" || process.argv.include
 const port = Number(process.env.PORT) || 5173;
 const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase() || "";
 const adminPassword = process.env.ADMIN_PASSWORD || "";
+const originSecret = process.env.ORIGIN_SECRET || "";
 const adminConfigured = Boolean(adminEmail && adminPassword);
 const expectedPasswordHash = adminConfigured
   ? scryptSync(adminPassword, adminEmail, 64)
   : null;
+if (production && !originSecret) {
+  throw new Error("ORIGIN_SECRET must be configured in production.");
+}
 const sessionLifetimeMs = 8 * 60 * 60 * 1000;
 const sessions = new Map();
 const loginAttempts = new Map();
@@ -133,7 +137,10 @@ async function handleAdminApi(request, response) {
       sendJson(response, 503, { error: "Admin authentication is not configured on this server." });
       return;
     }
-    const ip = request.socket.remoteAddress || "unknown";
+    const forwardedIp = production ? request.headers["x-real-ip"] : "";
+    const ip = typeof forwardedIp === "string"
+      ? forwardedIp
+      : request.socket.remoteAddress || "unknown";
     const retryMs = getLoginLock(ip);
     if (retryMs > 0) {
       sendJson(
@@ -266,6 +273,16 @@ const server = createHttpServer(async (request, response) => {
   response.setHeader("X-Content-Type-Options", "nosniff");
 
   if (request.url?.startsWith("/api/")) {
+    if (production) {
+      const requestOriginSecret = request.headers["x-origin-secret"];
+      if (
+        typeof requestOriginSecret !== "string" ||
+        !equalHash(requestOriginSecret, originSecret)
+      ) {
+        sendJson(response, 403, { error: "Forbidden." });
+        return;
+      }
+    }
     try {
       await handleAdminApi(request, response);
     } catch (error) {

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: hireiq-assessment-api-hunter789948
+    runtime: node
+    repo: https://github.com/hunter789948/hireiq-assessment
+    branch: main
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ORIGIN_SECRET
+        generateValue: true
