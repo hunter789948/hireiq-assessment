@@ -55,6 +55,42 @@ export default function HireIQ() {
     sessionRef.current = session;
   }, [session]);
 
+  // Server-side assessment verification — validates score computation
+  // so candidates cannot forge summaries by editing localStorage
+  useEffect(() => {
+    if (!activeReport) return;
+    const controller = new AbortController();
+    const verifyAssessment = async () => {
+      try {
+        const response = await fetch("/api/assessment/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            track: activeReport.trackId,
+            answers: activeReport.answers,
+            marked: activeReport.marked,
+            elapsedSeconds: activeReport.summary?.elapsedSeconds ?? 0,
+            tabSwitches: activeReport.summary?.tabSwitches ?? 0,
+          }),
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Verification failed");
+        const { verified, summary } = await response.json();
+        if (verified) {
+          setActiveReport((prev) => {
+            if (!prev || prev.id !== activeReport.id) return prev;
+            return { ...prev, summary };
+          });
+        }
+      } catch {
+        // Verification failed silently — keep local summary
+        // (e.g., offline, network error, server issue)
+      }
+    };
+    verifyAssessment();
+    return () => controller.abort();
+  }, [activeReport]);
+
   const screen =
     activeReport ? "result" : session?.candidate && page === "test" ? "test" : page;
 

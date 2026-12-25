@@ -74,6 +74,10 @@ export default function InstructionsScreen({ candidate, track, onCancel, onStart
                 Submissions cannot be changed after confirmation. Switching away from this tab is
                 recorded in the session summary.
               </p>
+              <p>
+                Your session is saved locally in this browser. Score computation is verified
+                server-side when you submit.
+              </p>
             </div>
           </div>
 

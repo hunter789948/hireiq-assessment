@@ -4,6 +4,7 @@ import { createServer as createHttpServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer as createViteServer } from "vite";
+import { QUESTIONS, TRACKS, getTrackById, getQuestionsForTrack, computeAssessmentSummary } from "./src/data/questions.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const production = process.env.NODE_ENV === "production" || process.argv.includes("--production");
@@ -271,6 +272,18 @@ const host = process.env.HOST || (production ? "0.0.0.0" : undefined);
 const server = createHttpServer(async (request, response) => {
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   response.setHeader("X-Content-Type-Options", "nosniff");
+  response.setHeader("X-Frame-Options", "SAMEORIGIN");
+  response.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; font-src 'self' https://fonts.googleapis.com;"
+  );
+
+  if (production) {
+    response.setHeader(
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains"
+    );
+  }
 
   if (request.url?.startsWith("/api/")) {
     if (production) {
@@ -283,6 +296,50 @@ const server = createHttpServer(async (request, response) => {
         return;
       }
     }
+
+    // Assessment verification endpoint — validates score computation server-side
+    if (request.method === "POST" && request.url === "/api/assessment/verify") {
+      let body = "";
+      try {
+        for await (const chunk of request) {
+          body += chunk;
+          if (body.length > 8192) {
+            const error = new Error("Request body is too large.");
+            error.status = 413;
+            throw error;
+          }
+        }
+        let data;
+        try {
+          data = JSON.parse(body);
+        } catch {
+          const error = new Error("Request body must be valid JSON.");
+          error.status = 400;
+          throw error;
+        }
+        const { track, answers, marked, elapsedSeconds, tabSwitches } = data || {};
+        if (!track || answers === undefined || answers.length === 0) {
+          sendJson(response, 400, { error: "Track and answers are required." });
+          return;
+        }
+        const trackObj = TRACKS.find((t) => t.id === track) || TRACKS[0];
+        const questions = getQuestionsForTrack(trackObj.id);
+        const summary = computeAssessmentSummary(
+          questions,
+          answers,
+          marked || Array(questions.length).fill(null),
+          typeof elapsedSeconds === "number" ? elapsedSeconds : 0,
+          typeof tabSwitches === "number" ? tabSwitches : 0
+        );
+        sendJson(response, 200, { verified: true, summary });
+      } catch (error) {
+        const status = error.status || 500;
+        if (!response.headersSent) sendJson(response, status, { error: error.message });
+        else response.end();
+      }
+      return;
+    }
+
     try {
       await handleAdminApi(request, response);
     } catch (error) {
